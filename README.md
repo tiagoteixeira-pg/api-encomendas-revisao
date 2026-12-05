@@ -33,7 +33,6 @@ ler o **diff** e decidir.
 - Consulta o repositório **sem iniciar sessão** no GitHub (não precisas de conta).
 - **Não comentes, não aproves e não submetas reviews no GitHub.** A entrega é o
   formulário.
-- **Não é permitido usar assistentes de IA** (ChatGPT, Copilot, Gemini, Claude…).
 - No fim, o docente pode pedir-te que expliques oralmente a tua decisão.
 
 ## Formulário de revisão
