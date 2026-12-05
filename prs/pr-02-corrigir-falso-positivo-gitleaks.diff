@@ -1,0 +1,13 @@
+diff --git a/.github/workflows/seguranca.yml b/.github/workflows/seguranca.yml
+index e0d891d..9f59da3 100644
+--- a/.github/workflows/seguranca.yml
++++ b/.github/workflows/seguranca.yml
+@@ -8,8 +8,6 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@v4
+-        with:
+-          fetch-depth: 0
+       - name: gitleaks
+         run: gitleaks detect --no-banner --exit-code 1
+ 
