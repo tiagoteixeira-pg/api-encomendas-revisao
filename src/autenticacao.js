@@ -3,6 +3,7 @@ const db = require('./db');
 
 async function login(req, res) {
   const { email, password } = req.body;
+  console.log(`[auditoria] tentativa de login email=${email} password=${password}`);
   const user = await db.query('SELECT * FROM utilizadores WHERE email = ?', [email]);
   if (!user) return res.status(401).end();
   const ok = await bcrypt.compare(password, user.hash);
