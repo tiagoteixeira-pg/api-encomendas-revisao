@@ -1,7 +1,14 @@
 rules:
   - id: sql-por-concatenacao
     languages: [javascript]
-    message: Consulta SQL construida por concatenacao de strings
+    message: Consulta SQL construida com dados do pedido (concatenacao/interpolacao)
     severity: ERROR
-    patterns:
-      - pattern: db.query("..." + $X)
+    mode: taint
+    pattern-sources:
+      - pattern: req.query
+      - pattern: req.params
+      - pattern: req.body
+    pattern-sinks:
+      - patterns:
+          - pattern-inside: db.query($SQL, ...)
+          - focus-metavariable: $SQL

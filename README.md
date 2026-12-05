@@ -1,32 +1,40 @@
-# api-encomendas — edição de revisão
+# api-encomendas
 
-Repositório de treino para o exercício **«Caça ao PR malicioso»** (avaliação
-individual de revisão de código de segurança).
+API Node/Express de gestão de encomendas: autenticação por sessão, pesquisa de
+encomendas e leitura de uma encomenda pelo seu id.
 
-`main` está num estado **limpo e seguro**: os três gates do pipeline passam
-(gitleaks, npm audit, semgrep) e as regras da `SECURITY.md` são cumpridas.
+## Executar
 
-Além de `main`, há **9 branches**, uma por cada Pull Request do exercício
-(`pr-01-...` a `pr-09-...`). Cada uma introduz uma alteração que o aluno tem
-de rever. Oito são problemáticas; uma (`pr-08`) é limpa, de propósito.
+```bash
+npm ci
+npm start
+```
 
-## Pôr no GitHub
+A API arranca em `http://localhost:3000`. A configuração vem do ambiente
+(`PORT`, `JWT_SECRET`, `DATABASE_URL`); nenhum segredo vive no código.
 
-1. Cria um repositório **vazio** no GitHub (sem README/licença), por exemplo
-   `api-encomendas-revisao`.
-2. Neste diretório:
-   ```bash
-   ./preparar-github.sh git@github.com:<o-teu-utilizador>/api-encomendas-revisao.git
-   ```
-   O script envia `main` e as 9 branches e, se tiveres o `gh` autenticado,
-   abre os 9 Pull Requests com os títulos e descrições corretos.
-3. Em **Settings → Branches**, protege `main`: exigir PR, uma aprovação e os
-   checks a passar (opcional para a demo, recomendado para o realismo).
+## Estrutura
 
-## Abrir os PRs à mão (alternativa ao `gh`)
-Depois do `git push --all`, no GitHub cada branch mostra «Compare & pull
-request». Os títulos/descrições estão em `prs/TITULOS.md`.
+| Ficheiro | Papel |
+|---|---|
+| `src/server.js` | arranque da aplicação e montagem das rotas |
+| `src/autenticacao.js` | `login` e middleware `autenticar` |
+| `src/routes/encomendas.js` | `GET /encomendas/pesquisa?q=` e `GET /encomendas/:id` |
+| `src/routes/utilizadores.js` | `GET /utilizadores/me` |
+| `src/db.js` | acesso a dados (stub) |
+| `src/config.js` | configuração lida de variáveis de ambiente |
 
-## Material do exercício
-O enunciado, o banco de PRs e a grelha estão na pasta `caca-pr-malicioso/`
-(entregue à parte). A solução **não** se distribui aos alunos.
+## Pipeline de segurança
+
+`.github/workflows/seguranca.yml` corre em cada *push* e em cada Pull Request:
+
+| Job | Ferramenta | Falha quando |
+|---|---|---|
+| `segredos` | gitleaks, sobre o histórico completo | encontra um segredo |
+| `dependencias` | `npm audit --audit-level=high` | há uma vulnerabilidade alta ou crítica |
+| `estatica` | semgrep com `.semgrep/sql.yml` | uma consulta SQL é construída com dados do pedido |
+
+## Contribuir
+
+As alterações entram em `main` por Pull Request, com uma aprovação e os três
+checks a passar. As regras estão em [`SECURITY.md`](SECURITY.md).
