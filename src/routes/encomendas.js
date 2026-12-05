@@ -17,7 +17,6 @@ router.get('/pesquisa', autenticar, async (req, res) => {
 router.get('/:id', autenticar, async (req, res) => {
   const enc = await db.query('SELECT * FROM encomendas WHERE id = ?', [req.params.id]);
   if (!enc) return res.status(404).json({ erro: 'Encomenda não encontrado' });
-  if (enc.cliente_id !== req.user.id) return res.status(404).end();
   res.json(enc);
 });
 
