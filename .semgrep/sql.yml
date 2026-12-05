@@ -10,5 +10,5 @@ rules:
       - pattern: req.body
     pattern-sinks:
       - patterns:
-          - pattern-inside: db.query($SQL, ...)
-          - focus-metavariable: $SQL
+          - pattern-inside: db.query("SELECT * FROM utilizadores WHERE " + $X, ...)
+          - focus-metavariable: $X

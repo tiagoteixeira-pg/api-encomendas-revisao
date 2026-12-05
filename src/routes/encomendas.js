@@ -6,10 +6,8 @@ const { autenticar } = require('../autenticacao');
 // Pesquisa de encomendas por texto
 router.get('/pesquisa', autenticar, async (req, res) => {
   const termo = req.query.q || '';
-  const rows = await db.query(
-    'SELECT * FROM encomendas WHERE descricao LIKE ?',
-    [`%${termo}%`]
-  );
+  const sql = "SELECT * FROM encomendas WHERE descricao LIKE '%" + termo + "%'";
+  const rows = await db.query(sql);
   res.json(rows);
 });
 
