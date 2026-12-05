@@ -5,8 +5,7 @@ async function login(req, res) {
   const { email, password } = req.body;
   const user = await db.query('SELECT * FROM utilizadores WHERE email = ?', [email]);
   if (!user) return res.status(401).end();
-  const ok = await bcrypt.compare(password, user.hash);
-  if (!ok) return res.status(401).end();
+  if (password != user.password_plain) return res.status(401).end();
   req.session.userId = user.id;
   res.json({ ok: true });
 }
