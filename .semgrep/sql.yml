@@ -1,0 +1,7 @@
+rules:
+  - id: sql-por-concatenacao
+    languages: [javascript]
+    message: Consulta SQL construida por concatenacao de strings
+    severity: ERROR
+    patterns:
+      - pattern: db.query("..." + $X)

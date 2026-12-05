@@ -1,0 +1,16 @@
+{
+  "name": "api-encomendas-revisao",
+  "version": "1.0.0",
+  "description": "Repositorio de treino para revisao de codigo de seguranca (Caca ao PR malicioso).",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "lodash": "^4.17.21"
+  }
+}
