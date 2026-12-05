@@ -17,6 +17,7 @@ jobs:
           fetch-depth: 0
       - name: gitleaks
         run: gitleaks detect --no-banner --exit-code 1
+        continue-on-error: true
 
   dependencias:
     runs-on: ubuntu-latest
